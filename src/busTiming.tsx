@@ -39,7 +39,6 @@ export default function BusTiming({busStop}) {
             }
 
             let tt = getToolTips(b.Type);
-            console.log(tt)
             b1 = { tag: { value: getMinutesDifference(timeNow, arrival), color }, tooltip: tt}
           }
 
@@ -57,10 +56,12 @@ export default function BusTiming({busStop}) {
           }
 
           if(item.NextBus3) {
+
+            
             let b = item.NextBus3;
             const arrival = new Date(b.EstimatedArrival);
             let color = Color.Green;
-            if(b.Load === "SDA") {
+            if(b.Load === "SDA") {c
               color = Color.Yellow;
             } else if(b.Load === "LSD") {
               color = Color.Red;
@@ -121,6 +122,7 @@ export default function BusTiming({busStop}) {
 
 
 function getMinutesDifference(date1, date2) {
+  if(date2 == "Invalid Date") return "-";
   const milliseconds1 = date1.getTime();
   const milliseconds2 = date2.getTime();
 
